@@ -1,0 +1,23 @@
+{
+  "name": "@where-org/where-server-app-mysql",
+  "version": "2.0.0",
+  "description": "MySQL/MariaDB app module for where-server",
+  "license": "MIT",
+  "author": "masafumi sasahara <masafumi@sashara.io> (https://github.com/masafumi-sasahara/)",
+  "homepage": "https://where-org.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/where-org/where-server-app-mysql.git"
+  },
+  "keywords": [
+    "where-server",
+    "where-serve-app-module",
+    "MySQL",
+    "MariaDB"
+  ],
+  "type": "module",
+  "main": "index.js",
+  "dependencies": {
+    "mysql": "^2.18.1"
+  }
+}
