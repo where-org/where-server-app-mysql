@@ -1,0 +1,64 @@
+name: Test
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: 'Ref to test (e.g. refs/tags/v2.0.0)'
+        type: string
+        required: true
+    secrets:
+      TESTER_DEPLOY_KEY:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+          path: module/server/where-server-app-mysql
+          persist-credentials: false
+
+      - uses: actions/checkout@v7
+        with:
+          repository: where-org/where-tester
+          ssh-key: ${{ secrets.TESTER_DEPLOY_KEY }}
+          path: tester
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install where-server-app-mysql
+        working-directory: module/server/where-server-app-mysql
+        run: npm install
+
+      - name: Install where-tester
+        working-directory: tester
+        run: npm install
+
+      - name: Test
+        working-directory: tester
+        env:
+          WHERE_LOCAL: server-app-mysql
+          TEST_MYSQL: mysql://root@127.0.0.1:3306
+        run: npm run release -- suites/module/server/app-mysql
