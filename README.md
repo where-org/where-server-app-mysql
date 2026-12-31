@@ -57,6 +57,8 @@ MySQL 8.0 and later use `caching_sha2_password` by default. To connect to a user
 | `serverPublicKey`               | The RSA public key of the server.                                           |
 | `allowPublicKeyRetrieval: true` | Get the RSA public key from the server. A host on the network path can replace the key and get the password. |
 
+Each connection adds `NO_BACKSLASH_ESCAPES` to the session `sql_mode`, so that backslashes in strings are treated as plain characters.
+
 Each scope is a table name. Create the tables beforehand.
 
 ## Conditions

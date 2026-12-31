@@ -57,6 +57,8 @@ MySQL 8.0 以降の既定の認証は `caching_sha2_password` です。この認
 | `serverPublicKey` | サーバーの RSA 公開鍵 |
 | `allowPublicKeyRetrieval: true` | RSA 公開鍵をサーバーから受け取る。通信経路の途中で鍵をすり替えられると、パスワードが漏れる |
 
+接続ごとに、セッションの `sql_mode` に `NO_BACKSLASH_ESCAPES` を足します。文字列の中のバックスラッシュを、そのままの文字として扱うためです。
+
 scope はテーブル名です。テーブルは先に作っておきます。
 
 ## 条件
